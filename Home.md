@@ -1,36 +1,38 @@
-# Frontend Architecture
+# Link Shortener API Wiki
 
-## Stack
+A small Rails API that creates short links, redirects visitors, and records analytics (country + timestamp per visit).
 
-- React 19
-- TypeScript
-- Vite
-- CSS modules
+## What this service does
 
-## High-level component map
+- Create short links from long URLs
+- Redirect short codes to destination URLs
+- Track visits as events
+- Return aggregated stats by country/date and recent visits
+- Fetch page titles asynchronously after link creation
 
-- `App`  
-  - tab state + routing between views (shorten/stats)
-- `ShortenForm`  
-  - create link action, title polling, history persistence
-- `ResultCard`  
-  - short URL display/copy/title state/retry
-- `StatsView`  
-  - stats fetch, loading/error, chart/table sections
-- `BarList` + `VisitsTable`  
-  - analytics visual rendering
+## Quick start
 
-## Data/access layer
+```bash
+bundle install
+bin/rails db:create db:migrate
+bin/rails server
+```
 
-- `api.ts` wraps backend requests:
-  - `createShortLink()`
-  - `getLinkStats()`
-- Types are centralized in `types/links.ts`
-- Config constants live in `constants.ts`
+Base URL (local): `http://localhost:3000`
 
-## State and performance notes
+## Main endpoints
 
-- Debounced submit and lookup (`300ms`)
-- AbortController prevents stale stats responses
-- Title polling retries a few times after create
-- History list is local-storage backed and capped
+- `POST /api/v1/links`
+- `GET /api/v1/links/:short_code/stats`
+- `GET /:short_code` (redirect)
+
+## Add visuals
+
+- [ ] Screenshot: API health/local boot in terminal
+- [ ] Snapshot: API collection overview (Postman/Insomnia/Bruno)
+- [ ] Diagram image: create -> redirect -> stats flow
+
+## Related pages
+
+- [API Reference](API-Reference)
+- [Architecture & Data Flow](Architecture-and-Data-Flow)

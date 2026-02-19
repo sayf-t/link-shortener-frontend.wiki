@@ -37,12 +37,6 @@
 - Title polling retries after create
 - History is local-storage backed and capped
 
-## Add visuals
-
-- [ ] Diagram: component tree
-- [ ] Snapshot: network panel for create + stats calls
-- [ ] Snapshot: localStorage history key and value
-
 ## Related pages
 
 - [Home](Home)

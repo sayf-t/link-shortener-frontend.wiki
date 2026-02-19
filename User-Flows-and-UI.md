@@ -41,17 +41,6 @@
   - copy URL
   - jump to stats for that code
 
-## Easter egg
-
-A hidden dad-joke trigger opens a small bubble and fetches jokes from `icanhazdadjoke`.
-
-## Add visuals
-
-- [ ] Screenshot: create link success + title loading
-- [ ] Screenshot: title retry action
-- [ ] Screenshot: history accordion opened
-- [ ] Screenshot: easter egg bubble
-
 ## Related pages
 
 - [Home](Home)

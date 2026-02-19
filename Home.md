@@ -1,38 +1,43 @@
-# Link Shortener API Wiki
+# Link Shortener Frontend Wiki
 
-A small Rails API that creates short links, redirects visitors, and records analytics (country + timestamp per visit).
+React + TypeScript app for creating short links and viewing analytics.
 
-## What this service does
+## What users can do
 
-- Create short links from long URLs
-- Redirect short codes to destination URLs
-- Track visits as events
-- Return aggregated stats by country/date and recent visits
-- Fetch page titles asynchronously after link creation
+- Shorten long URLs
+- Copy short URLs quickly
+- View page title (with retry if still fetching)
+- Browse local history of recently shortened links
+- Open stats dashboard (total clicks, country/date bars, recent visits)
+- Discover a tiny easter egg
 
 ## Quick start
 
 ```bash
-bundle install
-bin/rails db:create db:migrate
-bin/rails server
+npm install
+npm run dev
 ```
 
-Base URL (local): `http://localhost:3000`
+Set API target via `.env`:
 
-## Main endpoints
+```bash
+VITE_API_URL=http://localhost:3000
+```
 
-- `POST /api/v1/links`
-- `GET /api/v1/links/:short_code/stats`
-- `GET /:short_code` (redirect)
+Default API URL: `http://localhost:3000`
+
+## Main screens
+
+- **Shorten tab**: create links + history
+- **Stats tab**: look up code and inspect analytics
 
 ## Add visuals
 
-- [ ] Screenshot: API health/local boot in terminal
-- [ ] Snapshot: API collection overview (Postman/Insomnia/Bruno)
-- [ ] Diagram image: create -> redirect -> stats flow
+- [ ] Screenshot: full app shell with tab switcher
+- [ ] Screenshot: shorten result card with copy action
+- [ ] Screenshot: stats dashboard with charts and visits table
 
 ## Related pages
 
-- [API Reference](API-Reference)
-- [Architecture & Data Flow](Architecture-and-Data-Flow)
+- [User Flows & UI](User-Flows-and-UI)
+- [Frontend Architecture](Frontend-Architecture)
